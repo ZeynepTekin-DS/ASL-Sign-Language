@@ -1,0 +1,40 @@
+🤟 PROJE: Derin Öğrenme Tabanlı Amerikan İşaret Dili (ASL) Tanıma Sistemi
+
+UYGULAMA LİNKİ (Hugging Face / GitHub): 
+
+PROJE ÖZETİ: 📖 Bu çalışma, işitme ve konuşma engelli bireylerle iletişimi dijital dünyada kolaylaştırmak amacıyla, el hareketlerini analiz eden yüksek performanslı bir yapay zeka sistemi olarak geliştirilmiştir. Proje, statik görüntüleri derin öğrenme (CNN) mimarisi ile analiz ederek, 25 farklı harfi milisaniyeler içinde sınıflandırabilmektedir.
+
+KULLANILAN YÖNTEMLER:
+
+    Derin Öğrenme (CNN): 🧠 Görüntü tanıma dünyasının altın standardı olan Convolutional Neural Networks mimarisi kullanılmıştır. Bu model; parmak kıvrımları, el ayası konumu ve eklem noktaları gibi karmaşık öznitelikleri hiyerarşik olarak öğrenir.
+
+    Aktivasyon Fonksiyonları (ReLU & Softmax): ⚡ Gizli katmanlarda öğrenmeyi maksimize eden ReLU, çıkış katmanında ise her harf için olasılık üreten Softmax fonksiyonu kullanılmıştır.
+
+    Kayıp Fonksiyonu & Optimizer: 🤖 Modelin hata payını sıfıra yaklaştırmak için sparse_categorical_crossentropy kaybı ve Adam Optimizer tercih edilmiştir.
+
+VERI ÖN İŞLEME VE VERİ ARTIRMA:
+
+    Boyutlandırma (Reshaping): 📏 784 piksellik veriler, modelin mekânsal (uzamsal) ilişkileri kavrayabilmesi için 28x28x1 boyutunda kare görüntülere dönüştürülmüştür.
+
+    Normalizasyon (Scaling): 🧹 Pikseller 255'e bölünerek 0-1 arasına çekilmiş, modelin daha kararlı eğitilmesi sağlanmıştır.
+
+    Veri Artırma (Data Augmentation): 🔄 Modelin gerçek dünyada (kamera karşısında) yanılmaması için; görüntüler rastgele döndürülmüş, yakınlaştırılmış ve kaydırılarak modelin esnekliği artırılmıştır.
+
+ÖNEMLİ SONUÇLAR:
+
+    🏆 Üstün Başarı Oranı (Accuracy): Model, test veri seti üzerinde %99.32 (Eğitim sonrası doğrulama: %97.00) gibi mükemmel bir başarı skoru sergilemiştir.
+
+    Görsel Analiz Gücü: 📉 Confusion Matrix analizleri, modelin birbirine çok benzeyen 'B' ve 'F' gibi harfleri dahi hatasız ayırt edebildiğini kanıtlamıştır.
+
+ARAYÜZ VE CANLI DAĞITIM:
+
+    Streamlit Arayüzü: 🎨 Kullanıcı dostu bir web arayüzü geliştirilmiştir. Bu arayüz sayesinde kullanıcılar fotoğraf yükleyerek veya kamera üzerinden anlık olarak işaret dili tercümesi alabilmektedir.
+
+    Karar Destek Mekanizması: 🧐 Sistem sadece tek bir sonuç vermek yerine, en güçlü iki aday harfi ("Tahminim ya A ya da B") sunarak güvenilirliği artırmaktadır.
+
+    Model Paketleme: 📦 Eğitilen model, ağırlıklarını koruyacak şekilde .h5 formatında kaydedilmiş ve Hugging Face Spaces üzerinden canlıya alınmıştır.
+
+
+Hazırlayan: Zeynep Tekin
+
+Tarih: 29.03.2026
